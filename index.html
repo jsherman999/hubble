@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#05080f" />
+    <meta
+      name="description"
+      content="Orbit Earth with a 3D Hubble Space Telescope, explore the sky and zoom into real NASA and ESA Hubble images."
+    />
+    <link rel="icon" href="./mark.svg" />
+    <title>Hubble · Orbital Observatory</title>
+    <script type="module" crossorigin src="./assets/index-DrBYiMTX.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BFt0IHSp.css">
+  </head>
+  <body data-view="orbit">
+    <header>
+      <a class="brand" href="./"
+        ><img src="./mark.svg" width="46" height="46" alt="" />HUBBLE</a
+      >
+      <nav aria-label="View">
+        <button data-mode="orbit" aria-pressed="true">
+          <i data-lucide="orbit"></i>Orbit
+        </button>
+        <button data-mode="map" aria-pressed="false">
+          <i data-lucide="globe"></i>Sky map
+        </button>
+        <button data-mode="scope" aria-pressed="false">
+          <i data-lucide="scan"></i>Telescope
+        </button>
+      </nav>
+      <div class="tools">
+        <button id="search" aria-label="Search targets">
+          <i data-lucide="search"></i><span>Find target</span><kbd>/</kbd>
+        </button>
+        <button
+          id="help"
+          class="icon"
+          title="How to use Hubble"
+          aria-label="Help"
+        >
+          <i data-lucide="circle-help"></i>
+        </button>
+        <button
+          id="fullscreen"
+          class="icon"
+          title="Toggle fullscreen"
+          aria-label="Toggle fullscreen"
+        >
+          <i data-lucide="maximize"></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="orbit" class="scene" aria-label="Hubble in orbit">
+        <canvas id="earth"></canvas><canvas id="ship"></canvas>
+        <div id="focus"></div>
+        <div id="telemetry">
+          <div>
+            <span><i data-lucide="mountain"></i> Altitude</span>515
+            <small>km</small>
+          </div>
+          <div>
+            <span><i data-lucide="gauge"></i> Velocity</span>7.61
+            <small>km/s</small>
+          </div>
+          <div>
+            <span><i data-lucide="timer"></i> Orbit period</span>94.8
+            <small>min</small>
+          </div>
+        </div>
+      </section>
+      <section id="map" class="scene" aria-label="Equatorial sky map" hidden>
+        <canvas id="chart"></canvas>
+        <button id="coverage" aria-pressed="false">Hubble fields</button>
+        <div id="map-tip">Select a target or any sky position</div>
+        <div id="pointer"></div>
+      </section>
+      <section id="scope" class="scene" aria-label="Telescope image" hidden>
+        <img id="photo" draggable="false" alt="" />
+        <div id="caption">
+          <span class="eyebrow" id="source-label"></span>
+          <h1>
+            <span id="object"></span
+            ><button class="icon about" aria-label="Image details">
+              <i data-lucide="info"></i>
+            </button>
+          </h1>
+          <div id="position"></div>
+        </div>
+        <div id="image-state" role="status" hidden></div>
+        <button
+          class="icon"
+          id="clean"
+          title="Toggle distraction-free view"
+          aria-label="Toggle distraction-free view"
+        >
+          <i data-lucide="eye-off"></i>
+        </button>
+      </section>
+      <aside id="target">
+        <div class="status">
+          <span class="eyebrow" id="lock"
+            ><b></b><span>Target locked</span></span
+          ><button class="icon about" aria-label="Target details">
+            <i data-lucide="info"></i>
+          </button>
+        </div>
+        <button id="preview" aria-label="Open telescope view">
+          <img draggable="false" alt="" /><span class="brackets"></span>
+        </button>
+        <div id="target-text">
+          <h2 id="name"></h2>
+          <div id="subtitle"></div>
+        </div>
+        <div class="coord">
+          <div><span>RA</span><strong id="ra"></strong></div>
+          <div><span>DEC</span><strong id="dec"></strong></div>
+        </div>
+        <div id="notice" aria-live="polite" hidden></div>
+        <button class="primary" id="observe">
+          <i data-lucide="scan"></i><span>View in telescope</span>
+        </button>
+      </aside>
+      <div id="controls">
+        <span id="hint"
+          ><i data-lucide="mouse"></i><span>Drag to rotate</span></span
+        >
+        <div class="zoom">
+          <button class="icon" id="minus" aria-label="Zoom out">
+            <i data-lucide="minus"></i>
+          </button>
+          <output id="factor">1.0×</output>
+          <button class="icon" id="plus" aria-label="Zoom in">
+            <i data-lucide="plus"></i>
+          </button>
+          <button
+            class="icon"
+            id="reset"
+            aria-label="Reset view"
+            title="Reset view"
+          >
+            <i data-lucide="rotate-ccw"></i>
+          </button>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div class="section-title">
+        <h2>Featured targets</h2>
+        <div>
+          <button id="browse">
+            <i data-lucide="layout-grid"></i>Browse all</button
+          ><button class="icon" id="prev" aria-label="Previous targets">
+            <i data-lucide="chevron-left"></i></button
+          ><button class="icon" id="next" aria-label="Next targets">
+            <i data-lucide="chevron-right"></i>
+          </button>
+        </div>
+      </div>
+      <div id="targets"></div>
+    </footer>
+    <dialog id="finder">
+      <div class="dialog-title">
+        <h2>Find a target</h2>
+        <button class="icon close" aria-label="Close">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="find">
+        <label class="input"
+          ><i data-lucide="search"></i
+          ><input
+            id="query"
+            placeholder="Name, catalog ID or RA, Dec"
+            autocomplete="off"
+            aria-label="Target name or coordinates" /><button
+            type="submit"
+            class="icon"
+            aria-label="Go"
+          >
+            <i data-lucide="arrow-right"></i></button
+        ></label>
+        <p>
+          Enter coordinates in decimal degrees, e.g.
+          <button class="text" id="sample" type="button">
+            202.46958, 47.19517
+          </button>
+        </p>
+      </form>
+      <div id="matches"></div>
+    </dialog>
+    <dialog id="details">
+      <div class="dialog-title">
+        <h2 id="heading"></h2>
+        <button class="icon close" aria-label="Close">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="detail-body"></div>
+    </dialog>
+  </body>
+</html>
