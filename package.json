@@ -1,0 +1,37 @@
+{
+  "name": "hubble",
+  "version": "1.0.0",
+  "description": "Interactive Hubble orbit and sky archive viewer",
+  "scripts": {
+    "test": "node --experimental-strip-types --test --test-isolation=none tests/*.test.mjs",
+    "build": "tsc --noEmit && vite build --base=./",
+    "dev": "vite",
+    "preview": "vite preview",
+    "deploy": "npm run build && gh-pages --nojekyll -d dist"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jsherman999/hubble.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/jsherman999/hubble/issues"
+  },
+  "homepage": "https://jsherman999.github.io/hubble/",
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "lucide": "^1.96.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "gh-pages": "^6.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
